@@ -1,0 +1,18 @@
+diff --git a/OptiScaler/framegen/dlssg/DLSSG_Dx12.cpp b/OptiScaler/framegen/dlssg/DLSSG_Dx12.cpp
+--- a/OptiScaler/framegen/dlssg/DLSSG_Dx12.cpp
++++ b/OptiScaler/framegen/dlssg/DLSSG_Dx12.cpp
+@@
+-    reflexConst.useMarkersToOptimize = ReflexHooks::gameIsSendingMarkers();
++    reflexConst.useMarkersToOptimize =
++        Config::Instance()->FGDLSSGUseGamesReflexMarkers.value_or_default() &&
++        ReflexHooks::gameIsSendingMarkers();
+
+# Tested base OptiScaler commit:
+# da70e61e1542a0b99adcb24168ff941e42109567
+#
+# Local experiment commit:
+# c417ac0c TLOU: respect UseGamesReflexMarkers for DLSSG Reflex
+#
+# Purpose:
+# Keep the private Streamline Reflex configuration consistent with
+# UseGamesReflexMarkers=false on the FSR 3.1 FG input -> DLSSG output route.
